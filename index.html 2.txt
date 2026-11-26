@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mind Reading & Card Reveal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      background-color: #090b10;
+      color: #f4f6fb;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
+    }
+
+    .app {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #171d2c 0%, #090b10 72%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .title {
+      font-size: clamp(1.45rem, 4.5vw, 2.1rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 24px;
+      letter-spacing: 0.3px;
+    }
+
+    .input-box {
+      width: 100%;
+      max-width: 380px;
+      padding: 15px 18px;
+      font-size: 1.05rem;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      outline: none;
+      text-align: center;
+      margin-bottom: 18px;
+      user-select: text;
+    }
+
+    .input-box:focus {
+      border-color: #6ea8fe;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .tap-btn {
+      width: 100%;
+      max-width: 380px;
+      padding: 16px 24px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #090b10;
+      background: #ffffff;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .tap-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Reveal Screen */
+    .reveal-wrap {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      text-align: center;
+    }
+
+    .typed-line {
+      min-height: 2.2rem;
+      font-size: clamp(1.25rem, 4vw, 1.75rem);
+      font-weight: 600;
+      line-height: 1.35;
+      color: #e8eefc;
+    }
+
+    .card-stage {
+      width: 132px;
+      height: 188px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #111318;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 12px;
+      opacity: 0;
+      transform: scale(0.84) rotateY(35deg);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 2px solid #e5e7eb;
+    }
+
+    .card-stage.visible {
+      opacity: 1;
+      transform: scale(1) rotateY(0deg);
+    }
+
+    .card-corner {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.05;
+      
